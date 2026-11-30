@@ -30,6 +30,7 @@ class Config:
 
     concurrency: int
     nav_timeout_ms: int
+    networkidle_timeout_ms: int
     post_idle_wait_ms: int
     scroll_wait_ms: int
 
@@ -85,6 +86,7 @@ def load_config(path: str = CONFIG_PATH) -> Config:
         skip_path_prefixes=raw.get("skip_path_prefixes", []),
         concurrency=int(raw.get("concurrency", 6)),
         nav_timeout_ms=int(raw.get("nav_timeout_ms", 45000)),
+        networkidle_timeout_ms=int(raw.get("networkidle_timeout_ms", 10000)),
         post_idle_wait_ms=int(raw.get("post_idle_wait_ms", 500)),
         scroll_wait_ms=int(raw.get("scroll_wait_ms", 600)),
         viewport_width=int(raw.get("viewport_width", 1920)),
@@ -363,8 +365,13 @@ async def trigger_lazy_load(page, cfg: Config) -> None:
 
 
 async def prepare_for_snapshot(page, cfg: Config) -> bool:
-    await page.wait_for_load_state("domcontentloaded", timeout=cfg.nav_timeout_ms)
-    await page.wait_for_load_state("networkidle", timeout=cfg.nav_timeout_ms)
+    await page.wait_for_load_state("load", timeout=cfg.nav_timeout_ms)
+    # Best effort: sites with constant background traffic (analytics, polling,
+    # video streams) never reach networkidle, so don't fail the page over it.
+    try:
+        await page.wait_for_load_state("networkidle", timeout=cfg.networkidle_timeout_ms)
+    except PWTimeoutError:
+        pass
     await page.wait_for_timeout(cfg.post_idle_wait_ms)
 
     consent_clicked = await maybe_accept_cookies(page, cfg)

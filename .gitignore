@@ -1,0 +1,36 @@
+# Local config (copy from config.example.json)
+config.json
+
+# Archive output (screenshots, logs, browser storage state with cookies)
+archive_out/
+
+# GitHub folder
+.github/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment files
+.env
+.env.*
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier

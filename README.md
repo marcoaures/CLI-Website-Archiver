@@ -25,6 +25,12 @@ pip install -r requirements.txt
 python -m playwright install chromium
 ```
 
+On Linux (including WSL), Chromium also needs system libraries that `pip` doesn't provide. If launching fails with an error like `error while loading shared libraries: libnspr4.so`, install them with:
+
+```bash
+sudo .venv/bin/playwright install-deps chromium
+```
+
 ## Configuration
 
 1. Copy the template:

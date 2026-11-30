@@ -5,6 +5,7 @@
   "skip_path_prefixes": [],
   "concurrency": 6,
   "nav_timeout_ms": 45000,
+  "networkidle_timeout_ms": 10000,
   "post_idle_wait_ms": 500,
   "scroll_wait_ms": 600,
   "viewport_width": 1920,
